@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import {
   Button,
+  Checkbox,
   Modal,
   ModalVariant,
-  Checkbox,
-  TextContent,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
 } from '@patternfly/react-core';
 import { translate as __, sprintf } from 'foremanReact/common/I18n';
 import {
@@ -31,13 +33,23 @@ export const ClickConfirmation = ({
   };
   return (
     <Modal
-      title={title}
-      titleIconVariant={confirmType}
       variant={ModalVariant.small}
       isOpen={isOpen}
       onClose={onClose}
       ouiaId={`${id}-modal`}
-      actions={[
+    >
+      <ModalHeader title={title} titleIconVariant={confirmType} />
+      <ModalBody>
+        {body}
+        <Checkbox
+          ouiaId={`${id}-confirmation-checkbox`}
+          id={`confirmation-checkbox-${id}`}
+          label={confirmationMessage}
+          isChecked={isConfirmed}
+          onChange={(_e, checked) => setConfirm(checked)}
+        />
+      </ModalBody>
+      <ModalFooter>
         <Button
           ouiaId={`${id}-cancel-button`}
           key="cancel"
@@ -45,7 +57,7 @@ export const ClickConfirmation = ({
           onClick={onClose}
         >
           {__('Cancel')}
-        </Button>,
+        </Button>
         <Button
           ouiaId={`${id}-confirm-button`}
           key="confirm"
@@ -58,19 +70,8 @@ export const ClickConfirmation = ({
           isDisabled={!isConfirmed}
         >
           {confirmAction}
-        </Button>,
-      ]}
-    >
-      <TextContent>
-        {body}
-        <Checkbox
-          ouiaId={`${id}-confirmation-checkbox`}
-          id={`confirmation-checkbox-${id}`}
-          label={confirmationMessage}
-          isChecked={isConfirmed}
-          onChange={(_e, checked) => setConfirm(checked)}
-        />
-      </TextContent>
+        </Button>
+      </ModalFooter>
     </Modal>
   );
 };

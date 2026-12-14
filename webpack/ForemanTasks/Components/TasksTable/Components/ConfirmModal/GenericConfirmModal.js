@@ -2,7 +2,14 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
 import { translate as __ } from 'foremanReact/common/I18n';
-import { Button, Modal, ModalVariant } from '@patternfly/react-core';
+import {
+  Button,
+  Modal,
+  ModalVariant,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
+} from '@patternfly/react-core';
 
 export const GenericConfirmModal = ({
   isModalOpen,
@@ -25,12 +32,14 @@ export const GenericConfirmModal = ({
 
   return (
     <Modal
-      title={title}
       variant={ModalVariant.small}
       isOpen={isModalOpen}
       onClose={() => setIsModalOpen(false)}
       ouiaId={`${ouiaIdPrefix}-modal`}
-      actions={[
+    >
+      <ModalHeader title={title} />
+      <ModalBody>{message}</ModalBody>
+      <ModalFooter>
         <Button
           ouiaId={`${ouiaIdPrefix}-modal-confirm-button`}
           key="confirm"
@@ -39,7 +48,7 @@ export const GenericConfirmModal = ({
           onClick={handleConfirm}
         >
           {__('Yes')}
-        </Button>,
+        </Button>
         <Button
           ouiaId={`${ouiaIdPrefix}-modal-cancel-button`}
           key="cancel"
@@ -47,10 +56,8 @@ export const GenericConfirmModal = ({
           onClick={() => setIsModalOpen(false)}
         >
           {__('No')}
-        </Button>,
-      ]}
-    >
-      {message}
+        </Button>
+      </ModalFooter>
     </Modal>
   );
 };

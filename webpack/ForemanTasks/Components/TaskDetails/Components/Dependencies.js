@@ -4,24 +4,29 @@ import { capitalize } from 'lodash';
 import {
   Grid,
   GridItem,
-  Text,
-  TextVariants,
+  Content,
+  ContentVariants,
+  Stack,
+  StackItem,
   Title,
 } from '@patternfly/react-core';
 import { Table, Thead, Tbody, Tr, Th, Td } from '@patternfly/react-table';
 import { translate as __ } from 'foremanReact/common/I18n';
 
 const DependencyTable = ({ title, tasks, ouiaSectionId }) => (
-  <React.Fragment>
+  <>
     <Title headingLevel="h3" size="lg" ouiaId={`${ouiaSectionId}-title`}>
       {title}
     </Title>
     <Grid hasGutter>
       <GridItem span={12} xl={8}>
         {tasks.length === 0 ? (
-          <Text component={TextVariants.small} ouiaId={`${ouiaSectionId}-none`}>
+          <Content
+            component={ContentVariants.small}
+            ouiaId={`${ouiaSectionId}-none`}
+          >
             {__('None')}
-          </Text>
+          </Content>
         ) : (
           <Table
             aria-label={title}
@@ -42,13 +47,13 @@ const DependencyTable = ({ title, tasks, ouiaSectionId }) => (
                   ouiaId={`${ouiaSectionId}-table-row-${task.id}`}
                 >
                   <Td dataLabel={__('Name')}>
-                    <Text
-                      component={TextVariants.a}
+                    <Content
+                      component={ContentVariants.a}
                       href={`/foreman_tasks/tasks/${task.id}`}
                       ouiaId={`${ouiaSectionId}-task-link-${task.id}`}
                     >
                       {task.humanized || task.action}
-                    </Text>
+                    </Content>
                   </Td>
                   <Td dataLabel={__('State')}>
                     {capitalize(String(task.state || ''))}
@@ -63,7 +68,7 @@ const DependencyTable = ({ title, tasks, ouiaSectionId }) => (
         )}
       </GridItem>
     </Grid>
-  </React.Fragment>
+  </>
 );
 
 DependencyTable.propTypes = {
@@ -77,18 +82,22 @@ DependencyTable.defaultProps = {
 };
 
 const Dependencies = ({ dependsOn, blocks }) => (
-  <React.Fragment>
-    <DependencyTable
-      title={__('Task depends on')}
-      tasks={dependsOn}
-      ouiaSectionId="task-dependencies-depends-on"
-    />
-    <DependencyTable
-      title={__('Task blocks')}
-      tasks={blocks}
-      ouiaSectionId="task-dependencies-blocks"
-    />
-  </React.Fragment>
+  <Stack hasGutter>
+    <StackItem>
+      <DependencyTable
+        title={__('Task depends on')}
+        tasks={dependsOn}
+        ouiaSectionId="task-dependencies-depends-on"
+      />
+    </StackItem>
+    <StackItem>
+      <DependencyTable
+        title={__('Task blocks')}
+        tasks={blocks}
+        ouiaSectionId="task-dependencies-blocks"
+      />
+    </StackItem>
+  </Stack>
 );
 
 Dependencies.propTypes = {

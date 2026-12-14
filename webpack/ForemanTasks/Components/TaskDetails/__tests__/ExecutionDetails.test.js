@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
 import ExecutionDetails from '../ExecutionDetails';
@@ -16,6 +16,13 @@ const rtlBaseProps = {
 };
 
 describe('ExecutionDetails', () => {
+  afterEach(async () => {
+    // PF6 Tabs queues setTimeout(0) on mount; flush it before RTL unmounts.
+    await act(async () => {
+      await new Promise(resolve => setTimeout(resolve, 0));
+    });
+  });
+
   it('renders execution details panel with OUIA id', () => {
     render(
       <ExecutionDetails

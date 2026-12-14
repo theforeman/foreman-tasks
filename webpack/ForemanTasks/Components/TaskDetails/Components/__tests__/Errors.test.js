@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { act, render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
 import Errors from '../Errors';
@@ -23,6 +23,13 @@ const failedStepFixture = {
 const executionPlan = { state: 'paused', cancellable: false };
 
 describe('Errors', () => {
+  afterEach(async () => {
+    // PF6 Tabs queues setTimeout(0) on mount; flush it before RTL unmounts.
+    await act(async () => {
+      await new Promise(resolve => setTimeout(resolve, 0));
+    });
+  });
+
   it('renders warning when execution plan is missing', () => {
     render(<Errors failedSteps={[]} executionPlan={null} />);
     expect(

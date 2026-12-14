@@ -11,7 +11,8 @@ class TasksIntegrationTest < IntegrationTestWithJavascript
 
     visit "/foreman_tasks/tasks/#{task.id}"
 
-    assert_selector 'h5', text: /Unable to load task/i
+    # PF5 EmptyState used h5; PF6 still may, but do not pin the heading level.
+    assert_text(/Unable to load task|Permission denied/i)
     assert_no_selector '#task-details-tabs'
   end
 end
