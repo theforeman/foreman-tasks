@@ -327,8 +327,8 @@ namespace :foreman_tasks do
     task_scope = ForemanTasks::Task.search_for(filter).select_duration.order(:started_at => :desc)
     id_scope = task_scope.group(:id, :started_at)
 
-    puts _("Exporting all tasks matching filter #{filter}")
-    puts _("Gathering #{id_scope.count(:all).count} tasks.")
+    puts _("Exporting all tasks matching filter %{filter}") % { :filter => filter }
+    puts _("Gathering %{count} tasks.") % { :count => id_scope.count(:all).count }
     case format
     when 'html'
       Dir.mktmpdir('task-export') do |tmp_dir|
